@@ -1,0 +1,44 @@
+- baseInfo:
+    api_name: 准备测试数据
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 创建测试任务
+      json:
+        title: toggle_test_todo
+      validation:
+        - contains: { 'status_code': 201 }
+- baseInfo:
+    api_name: 切换任务为已完成
+    url: /todos/1/toggle
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 从未完成切换到已完成
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'completed': True }
+- baseInfo:
+    api_name: 切换回未完成
+    url: /todos/1/toggle
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 从已完成切换回未完成
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'completed': False }
+- baseInfo:
+    api_name: 切换不存在的任务
+    url: /todos/999/toggle
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 切换不存在的任务（校验404）
+      validation:
+        - contains: { 'status_code': 404 }

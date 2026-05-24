@@ -1,0 +1,72 @@
+- baseInfo:
+    api_name: 获取空列表
+    url: /todos
+    method: GET
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 空列表时获取任务列表
+      validation:
+        - contains: { 'status_code': 200 }
+        - list_len: { 'length': 0 }
+- baseInfo:
+    api_name: 创建3个测试任务
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 创建任务A
+      json:
+        title: 任务A
+        priority: high
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'id': 1 }
+    - case_name: 创建任务B
+      json:
+        title: 任务B
+        priority: medium
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'id': 2 }
+    - case_name: 创建任务C
+      json:
+        title: 任务C
+        priority: low
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'id': 3 }
+- baseInfo:
+    api_name: 获取非空列表
+    url: /todos
+    method: GET
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 有数据时获取任务列表
+      validation:
+        - contains: { 'status_code': 200 }
+        - list_len: { 'length': 3 }
+- baseInfo:
+    api_name: 按优先级过滤
+    url: /todos?priority=high
+    method: GET
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 按优先级high过滤
+      validation:
+        - contains: { 'status_code': 200 }
+        - list_len: { 'length': 1 }
+- baseInfo:
+    api_name: 分页查询
+    url: /todos?skip=0&limit=2
+    method: GET
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 分页查询（skip=0, limit=2）
+      validation:
+        - contains: { 'status_code': 200 }
+        - list_len: { 'length': 2 }

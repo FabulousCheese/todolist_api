@@ -1,0 +1,30 @@
+# ======= Todo List API 接口自动化测试框架 =======
+# 安装方式: pip install -r requirements.txt
+
+# --- Todo API 运行时依赖 ---
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.3
+sqlalchemy>=2.0.36
+aiosqlite>=0.19.0
+python-multipart>=0.0.6
+
+# --- 测试框架核心依赖 ---
+pytest>=8.3.2
+pytest-asyncio>=0.23.0
+allure-pytest>=2.13.5
+pyyaml>=6.0.2
+jsonpath>=0.82.2
+requests>=2.32.3
+httpx>=0.27.0
+
+# ======= 可选扩展依赖（按需安装） =======
+# 以下依赖仅在特定场景下需要，非必须
+# xlrd>=2.0.1        # Excel 测试数据读取
+# xlutils>=2.0.0     # Excel 文件操作
+# lxml>=5.0.0        # XML 文件解析
+# pymysql            # MySQL 数据库断言
+# redis>=5.2.1       # Redis 缓存验证
+# pymongo            # MongoDB 验证
+# paramiko           # SSH 远程连接
+# jenkins>=1.0.2     # Jenkins CI 集成

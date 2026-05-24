@@ -1,0 +1,83 @@
+- baseInfo:
+    api_name: 准备测试数据
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 创建测试任务
+      json:
+        title: update_test_todo
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'id': 1 }
+- baseInfo:
+    api_name: 更新任务标题
+    url: /todos/1
+    method: PATCH
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 更新任务标题
+      json:
+        title: 更新后的标题
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'title': '更新后的标题' }
+- baseInfo:
+    api_name: 更新任务优先级
+    url: /todos/1
+    method: PATCH
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 更新任务优先级为high
+      json:
+        priority: high
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'priority': 'high' }
+- baseInfo:
+    api_name: 更新任务完成状态
+    url: /todos/1
+    method: PATCH
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 更新任务为已完成
+      json:
+        completed: true
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'completed': True }
+- baseInfo:
+    api_name: 更新全部字段
+    url: /todos/1
+    method: PATCH
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 更新任务全部字段
+      json:
+        title: 全部更新
+        description: 新描述
+        priority: low
+        completed: false
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'title': '全部更新' }
+        - contains: { 'description': '新描述' }
+        - contains: { 'priority': 'low' }
+        - contains: { 'completed': False }
+- baseInfo:
+    api_name: 更新不存在的任务
+    url: /todos/999
+    method: PATCH
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 更新不存在的任务（校验404）
+      json:
+        title: 不存在
+      validation:
+        - contains: { 'status_code': 404 }

@@ -1,0 +1,26 @@
+<environment>
+    <parameter>
+        <key>Project</key>
+        <value>Todo List API 接口自动化测试</value>
+    </parameter>
+    <parameter>
+        <key>BaseUrl</key>
+        <value>http://127.0.0.1:8000</value>
+    </parameter>
+    <parameter>
+        <key>Framework</key>
+        <value>Test-Automation-Framework + FastAPI</value>
+    </parameter>
+    <parameter>
+        <key>Database</key>
+        <value>SQLite (In-Memory)</value>
+    </parameter>
+    <parameter>
+        <key>Test Type</key>
+        <value>接口自动化测试（YAML数据驱动）</value>
+    </parameter>
+    <parameter>
+        <key>author</key>
+        <value>cancelchan</value>
+    </parameter>
+</environment>

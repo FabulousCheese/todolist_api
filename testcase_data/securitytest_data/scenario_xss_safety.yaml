@@ -1,0 +1,21 @@
+- baseInfo:
+    api_name: XSS数据列表安全验证
+    url: /todos
+    method: GET
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 包含XSS数据时列表正常返回
+      validation:
+        - contains: { 'status_code': 200 }
+- baseInfo:
+    api_name: JSON内容类型安全
+    url: /todos
+    method: GET
+    header:
+      Content-Type: application/json
+      X-Requested-With: XMLHttpRequest
+  testCase:
+    - case_name: AJAX请求正常返回
+      validation:
+        - contains: { 'status_code': 200 }

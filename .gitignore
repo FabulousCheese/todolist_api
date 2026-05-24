@@ -1,0 +1,13 @@
+*.pyc
+__pycache__/
+.idea
+logs/
+report/temp/
+report/tmreport/
+report/results.xml
+extract.yaml
+.pytest_cache/
+*.db
+*.db-shm
+*.db-wal
+venv/

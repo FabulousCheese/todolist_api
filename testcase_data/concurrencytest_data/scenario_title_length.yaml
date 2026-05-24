@@ -1,0 +1,26 @@
+- baseInfo:
+    api_name: 标题长度-199字符
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 199字符标题（正常长度）
+      json:
+        title: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        priority: medium
+      validation:
+        - contains: { 'status_code': 201 }
+- baseInfo:
+    api_name: 标题长度-空标题
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 空标题
+      json:
+        title: ""
+        priority: medium
+      validation:
+        - contains: { 'status_code': 422 }

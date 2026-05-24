@@ -1,0 +1,72 @@
+- baseInfo:
+    api_name: 创建3个任务
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 创建第一个任务
+      json:
+        title: task_1
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'id': 1 }
+    - case_name: 创建第二个任务
+      json:
+        title: task_2
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'id': 2 }
+    - case_name: 创建第三个任务
+      json:
+        title: task_3
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'id': 3 }
+- baseInfo:
+    api_name: 标记任务为已完成
+    url: /todos/1
+    method: PATCH
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 标记任务1为已完成
+      json:
+        completed: true
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'completed': True }
+- baseInfo:
+    api_name: 标记任务2为已完成
+    url: /todos/2
+    method: PATCH
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 标记任务2为已完成
+      json:
+        completed: true
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'completed': True }
+- baseInfo:
+    api_name: 批量删除已完成任务
+    url: /todos/completed
+    method: DELETE
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 删除所有已完成任务
+      validation:
+        - contains: { 'status_code': 204 }
+- baseInfo:
+    api_name: 验证剩余任务数
+    url: /todos
+    method: GET
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 删除后应仅剩1个未完成任务
+      validation:
+        - contains: { 'status_code': 200 }
+        - list_len: { 'length': 1 }

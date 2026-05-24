@@ -1,0 +1,30 @@
+- baseInfo:
+    api_name: SQL注入-参数过滤
+    url: /todos?priority=%27%20OR%20%271%27%3D%271
+    method: GET
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: URL编码注入（应返回200或422）
+      validation:
+        - contains: { 'status_code': 200 }
+- baseInfo:
+    api_name: SQL注入-路径遍历
+    url: /todos?priority=../../etc/passwd
+    method: GET
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 路径遍历尝试（应返回200或422）
+      validation:
+        - contains: { 'status_code': 200 }
+- baseInfo:
+    api_name: SQL注入-XSS在查询参数
+    url: /todos?priority=%3Cscript%3Ealert(1)%3C/script%3E
+    method: GET
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: XSS在查询参数（应返回200或422）
+      validation:
+        - contains: { 'status_code': 200 }

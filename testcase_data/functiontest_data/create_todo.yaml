@@ -1,0 +1,50 @@
+- baseInfo:
+    api_name: 创建任务
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 正常创建任务（只传必填项）
+      json:
+        title: 完成项目文档
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'title': '完成项目文档' }
+        - contains: { 'priority': 'medium' }
+        - contains: { 'completed': False }
+    - case_name: 创建任务-完整参数
+      json:
+        title: 学习FastAPI
+        description: 深入学习FastAPI框架的使用
+        priority: high
+        completed: false
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'title': '学习FastAPI' }
+        - contains: { 'description': '深入学习FastAPI框架的使用' }
+        - contains: { 'priority': 'high' }
+    - case_name: 创建任务-优先级low
+      json:
+        title: 整理笔记
+        priority: low
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'priority': 'low' }
+    - case_name: 创建任务-已完成的
+      json:
+        title: 已完成的任务
+        completed: true
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'completed': True }
+    - case_name: 空标题创建（校验400）
+      json:
+        title: ""
+      validation:
+        - contains: { 'status_code': 422 }
+    - case_name: 缺少title字段（校验422）
+      json:
+        description: 缺少标题
+      validation:
+        - contains: { 'status_code': 422 }

@@ -1,0 +1,82 @@
+- baseInfo:
+    api_name: 特殊字符-Emoji
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: Emoji标题
+      json:
+        title: "😀🎉💻 任务带有 Emoji"
+        priority: medium
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'title': "😀🎉💻 任务带有 Emoji" }
+- baseInfo:
+    api_name: 特殊字符-中文
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 中文标题
+      json:
+        title: "日本語のタスク"
+        priority: medium
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'title': "日本語のタスク" }
+- baseInfo:
+    api_name: 特殊字符-俄文
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 俄文标题
+      json:
+        title: "Задача на русском"
+        priority: medium
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'title': "Задача на русском" }
+- baseInfo:
+    api_name: 特殊字符-HTML标签
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: HTML标签标题
+      json:
+        title: "<div>测试</div>"
+        priority: medium
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'title': "<div>测试</div>" }
+- baseInfo:
+    api_name: 特殊字符-符号
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 特殊符号标题
+      json:
+        title: "!@#$%^&*()_+-=[]{}|;:',.<>?/~`"
+        priority: medium
+      validation:
+        - contains: { 'status_code': 201 }
+- baseInfo:
+    api_name: 特殊字符-重复Emoji
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 大量Emoji标题
+      json:
+        title: "🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯🎯"
+        priority: medium
+      validation:
+        - contains: { 'status_code': 201 }

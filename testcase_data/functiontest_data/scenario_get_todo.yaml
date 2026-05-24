@@ -1,0 +1,36 @@
+- baseInfo:
+    api_name: 准备测试数据
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 创建测试任务
+      json:
+        title: get_test_todo
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'id': 1 }
+- baseInfo:
+    api_name: 获取已存在的任务
+    url: /todos/1
+    method: GET
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 获取已存在的任务（校验200）
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'id': 1 }
+        - contains: { 'title': 'get_test_todo' }
+- baseInfo:
+    api_name: 获取不存在的任务
+    url: /todos/999
+    method: GET
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 获取不存在的任务（校验404）
+      validation:
+        - contains: { 'status_code': 404 }
+        - contains: { 'detail': 'Todo not found' }

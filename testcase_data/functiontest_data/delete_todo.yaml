@@ -1,0 +1,20 @@
+- baseInfo:
+    api_name: 删除存在的任务
+    url: /todos/1
+    method: DELETE
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 删除存在的任务（校验204）
+      validation:
+        - contains: { 'status_code': 204 }
+- baseInfo:
+    api_name: 删除不存在的任务
+    url: /todos/999
+    method: DELETE
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 删除不存在的任务（校验404）
+      validation:
+        - contains: { 'status_code': 404 }

@@ -1,0 +1,40 @@
+- baseInfo:
+    api_name: 深度嵌套JSON
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 深度嵌套JSON应正常处理
+      json:
+        title: 深度嵌套测试
+        extra_data:
+          nested:
+            nested:
+              nested:
+                nested:
+                  nested:
+                    nested:
+                      nested:
+                        nested:
+                          nested:
+                            nested:
+                              nested:
+                                nested:
+                                  nested:
+                                    nested:
+                                      nested:
+                                        nested:
+                                          nested:
+                                            nested:
+                                              nested:
+                                                nested:
+                                                  nested:
+                                                    nested:
+                                                      nested:
+                                                        nested:
+                                                          nested:
+                                                            nested:
+                                                              test: value
+      validation:
+        - contains: { 'status_code': 201 }

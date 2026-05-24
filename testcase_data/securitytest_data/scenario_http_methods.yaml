@@ -1,0 +1,42 @@
+- baseInfo:
+    api_name: HTTP方法滥用-PUT
+    url: /todos/1
+    method: PUT
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: PUT方法应返回405
+      json:
+        title: test
+      validation:
+        - contains: { 'status_code': 405 }
+- baseInfo:
+    api_name: HTTP方法滥用-OPTIONS
+    url: /todos
+    method: OPTIONS
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: OPTIONS方法应返回405
+      validation:
+        - contains: { 'status_code': 405 }
+- baseInfo:
+    api_name: HTTP方法滥用-TRACE
+    url: /todos
+    method: TRACE
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: TRACE方法应被禁用
+      validation:
+        - contains: { 'status_code': 405 }
+- baseInfo:
+    api_name: HTTP方法滥用-HEAD
+    url: /todos
+    method: HEAD
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: HEAD方法应返回405
+      validation:
+        - contains: { 'status_code': 405 }

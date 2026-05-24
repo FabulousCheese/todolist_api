@@ -1,0 +1,11 @@
+- baseInfo:
+    api_name: 健康检查
+    url: /health
+    method: GET
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 正常健康检查
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'status': 'healthy' }

@@ -1,0 +1,55 @@
+- baseInfo:
+    api_name: XSS存储-基础脚本
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: 基础script标签XSS
+      json:
+        title: "<script>alert('xss')</script>"
+        priority: medium
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'title': "<script>alert('xss')</script>" }
+- baseInfo:
+    api_name: XSS存储-img标签
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: img onerror XSS
+      json:
+        title: "<img src=x onerror=alert('xss')>"
+        priority: medium
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'title': "<img src=x onerror=alert('xss')>" }
+- baseInfo:
+    api_name: XSS存储-svg标签
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: svg onload XSS
+      json:
+        title: "<svg onload=alert('xss')>"
+        priority: medium
+      validation:
+        - contains: { 'status_code': 201 }
+        - contains: { 'title': "<svg onload=alert('xss')>" }
+- baseInfo:
+    api_name: XSS存储-事件处理器
+    url: /todos
+    method: POST
+    header:
+      Content-Type: application/json
+  testCase:
+    - case_name: div onclick XSS
+      json:
+        title: "<div onclick=alert('xss')>点击我</div>"
+        priority: medium
+      validation:
+        - contains: { 'status_code': 201 }
