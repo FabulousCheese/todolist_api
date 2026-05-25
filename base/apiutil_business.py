@@ -135,7 +135,7 @@ class RequestBase(object):
 
     @classmethod
     def allure_attach_response(cls, response):
-        if isinstance(response, dict):
+        if isinstance(response, (dict, list)):
             allure_response = json.dumps(response, ensure_ascii=False, indent=4)
         else:
             allure_response = response
